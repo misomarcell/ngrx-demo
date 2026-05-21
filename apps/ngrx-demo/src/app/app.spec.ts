@@ -1,20 +1,19 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
-import { NxWelcome } from './nx-welcome';
+import { AnimalListComponent } from './animal-list.component';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [App, NxWelcome],
+      imports: [App, AnimalListComponent],
     }).compileComponents();
   });
 
-  it('should render title', async () => {
+  it('should render the animal browser', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Welcome ngx-demo',
-    );
+    expect(compiled.querySelector('h1')?.textContent).toContain('Red Fox');
+    expect(compiled.textContent).toContain('Sea Otter');
   });
 });

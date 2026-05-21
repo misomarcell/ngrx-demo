@@ -1,29 +1,29 @@
 {
-  "name": "ngx-demo",
+  "name": "ngrx-demo",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "prefix": "app",
-  "sourceRoot": "apps/ngx-demo/src",
+  "sourceRoot": "apps/ngrx-demo/src",
   "tags": [],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
       "outputs": ["{options.outputPath}"],
       "options": {
-        "outputPath": "dist/apps/ngx-demo",
-        "browser": "apps/ngx-demo/src/main.ts",
-        "tsConfig": "apps/ngx-demo/tsconfig.app.json",
+        "outputPath": "dist/apps/ngrx-demo",
+        "browser": "apps/ngrx-demo/src/main.ts",
+        "tsConfig": "apps/ngrx-demo/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
         "assets": [
           {
             "glob": "**/*",
-            "input": "apps/ngx-demo/public"
+            "input": "apps/ngrx-demo/public"
           }
         ],
-        "styles": ["apps/ngx-demo/src/styles.scss"],
-        "server": "apps/ngx-demo/src/main.server.ts",
+        "styles": ["apps/ngrx-demo/src/styles.scss"],
+        "server": "apps/ngrx-demo/src/main.server.ts",
         "ssr": {
-          "entry": "apps/ngx-demo/src/server.ts"
+          "entry": "apps/ngrx-demo/src/server.ts"
         },
         "outputMode": "server"
       },
@@ -56,10 +56,10 @@
       "executor": "@angular/build:dev-server",
       "configurations": {
         "production": {
-          "buildTarget": "ngx-demo:build:production"
+          "buildTarget": "ngrx-demo:build:production"
         },
         "development": {
-          "buildTarget": "ngx-demo:build:development"
+          "buildTarget": "ngrx-demo:build:development"
         }
       },
       "defaultConfiguration": "development"
@@ -77,8 +77,8 @@
       "continuous": true,
       "executor": "@nx/web:file-server",
       "options": {
-        "buildTarget": "ngx-demo:build",
-        "staticFilePath": "dist/apps/ngx-demo/browser",
+        "buildTarget": "ngrx-demo:build",
+        "staticFilePath": "dist/apps/ngrx-demo/browser",
         "spa": true
       }
     }

@@ -4,7 +4,7 @@
     "rootDir": ".",
     "sourceMap": true,
     "declaration": false,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "importHelpers": true,
@@ -13,7 +13,11 @@
     "lib": ["es2020", "dom"],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
-    "paths": {}
+    "paths": {
+      "@ngrx-demo/models": ["./libs/shared/models/src/index.ts"],
+      "@ngrx-demo/services": ["./libs/shared/services/src/index.ts"],
+      "@myngapp/services": ["./libs/shared/services/src/index.ts"]
+    }
   },
   "exclude": ["node_modules", "tmp"]
 }

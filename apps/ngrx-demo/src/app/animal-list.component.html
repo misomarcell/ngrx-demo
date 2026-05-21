@@ -1,0 +1,82 @@
+<section class="animal-browser" aria-label="Animal browser">
+  <aside class="animal-panel">
+    <div class="animal-controls" aria-label="Animal list controls">
+      <label class="animal-search">
+        <span class="animal-card__eyebrow">Search</span>
+        <input
+          type="search"
+          class="animal-search__input"
+          placeholder="Search animals"
+          [value]="animalStore.filter().query"
+          (input)="updateQuery($event)"
+        />
+      </label>
+
+      <button
+        type="button"
+        class="animal-list__item animal-sort"
+        (click)="toggleSortDirection()"
+        [attr.aria-label]="
+          animalStore.filter().order === 'asc'
+            ? 'Switch to descending sort'
+            : 'Switch to ascending sort'
+        "
+      >
+        <span class="animal-list__name">Sort</span>
+        <span class="animal-list__description">
+          {{ animalStore.filter().order === 'asc' ? 'A to Z' : 'Z to A' }}
+        </span>
+      </button>
+    </div>
+
+    <nav class="animal-list" aria-label="Animals">
+      @for (animal of animalStore.sortedAnimals(); track animal.name) {
+        @let selectedAnimal = animalStore.selectedAnimal();
+        <button
+          type="button"
+          class="animal-list__item"
+          [class.animal-list__item--selected]="
+            animal.name === selectedAnimal?.name
+          "
+          (click)="animalStore.selectAnimal(animal)"
+        >
+          <span class="animal-list__name">{{ animal.name }}</span>
+          <span class="animal-list__description">{{ animal.description }}</span>
+        </button>
+      } @empty {
+        @if (!animalStore.getIsLoading()) {
+          <p class="animal-list__empty">No animals found</p>
+        }
+      }
+    </nav>
+  </aside>
+
+  @if (animalStore.selectedAnimal(); as selectedAnimal) {
+    <article class="animal-card">
+      <p class="animal-card__eyebrow">Selected animal</p>
+      <h1>{{ selectedAnimal.name }}</h1>
+      <p class="animal-card__description">
+        {{ selectedAnimal.description }}
+      </p>
+
+      <dl class="animal-card__facts">
+        <div>
+          <dt>Habitat</dt>
+          <dd>{{ selectedAnimal.habitat }}</dd>
+        </div>
+        <div>
+          <dt>Diet</dt>
+          <dd>{{ selectedAnimal.diet }}</dd>
+        </div>
+      </dl>
+    </article>
+  } @else if (animalStore.getIsLoading()) {
+    <div class="empty-wrapper">
+      <p>Loading...</p>
+    </div>
+  } @else {
+    <div class="empty-wrapper">
+      <p>No animal selected</p>
+    </div>
+  }
+</section>
